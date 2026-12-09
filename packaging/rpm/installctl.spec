@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           installctl
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Safe sandbox runner and change tracker for software installers
 
