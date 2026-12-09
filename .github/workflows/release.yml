@@ -22,7 +22,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y debhelper dpkg-dev pkg-config libfuse3-dev
+          sudo apt-get install -y debhelper dpkg-dev
 
       - name: Build Debian package
         run: bash packaging/scripts/build-deb-local.sh

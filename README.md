@@ -90,7 +90,7 @@ Prebuilt packages are on the [Releases](https://github.com/yamixst/installctl/re
 sudo apt install ./installctl_*_amd64.deb
 ```
 
-The package pulls in `libfuse3-3`, `uidmap` and `sudo`. On Ubuntu 24.04+ it also
+The package pulls in `uidmap` and `sudo`. On Ubuntu 24.04+ it also
 installs an AppArmor profile so that `installctl` may use user namespaces.
 
 **AlmaLinux / Rocky / RHEL 9**
@@ -99,7 +99,7 @@ installs an AppArmor profile so that `installctl` may use user namespaces.
 sudo dnf install ./installctl-*.el9.x86_64.rpm
 ```
 
-**From source** (Rust 2024 edition, `gcc`, `pkg-config`, `libfuse3-dev` / `fuse3-devel`)
+**From source** (Rust 2024 edition and a C toolchain such as GCC)
 
 ```sh
 git clone https://github.com/yamixst/installctl.git
@@ -281,7 +281,7 @@ Building packages (results go to `packaging/dist/`):
 | `.deb` (Ubuntu 24.04) | `bash packaging/scripts/build-deb-docker.sh` | `bash packaging/scripts/build-deb-local.sh` |
 | `.rpm` (EL9)     | `bash packaging/scripts/build-rpm-docker.sh` | `bash packaging/scripts/build-rpm-local.sh` |
 
-Native builds need `debhelper dpkg-dev pkg-config libfuse3-dev` (Debian/Ubuntu)
+Native builds need `build-essential debhelper dpkg-dev fakeroot` (Debian/Ubuntu)
 or `rpm-build gcc pkgconf-pkg-config fuse3-devel` (EL9). Pushing a `v*` tag
 builds both packages and publishes a GitHub release.
 
