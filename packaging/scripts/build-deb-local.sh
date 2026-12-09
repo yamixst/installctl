@@ -11,21 +11,11 @@ REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 # 1. Dependency check
 missing_deps=()
 
-for cmd in cargo rustc dpkg-buildpackage pkg-config dh; do
+for cmd in cargo rustc dpkg-buildpackage dh; do
     if ! command -v "$cmd" >/dev/null 2>&1; then
         missing_deps+=("$cmd")
     fi
 done
-
-if command -v pkg-config >/dev/null 2>&1; then
-    if ! pkg-config --exists fuse3; then
-        missing_deps+=("libfuse3-dev (pkg-config fuse3)")
-    fi
-else
-    if [ ! -f /usr/include/fuse3/fuse.h ]; then
-        missing_deps+=("libfuse3-dev (/usr/include/fuse3/fuse.h)")
-    fi
-fi
 
 if [ ${#missing_deps[@]} -gt 0 ]; then
     echo "Error: Missing required build dependencies:" >&2
@@ -34,7 +24,7 @@ if [ ${#missing_deps[@]} -gt 0 ]; then
     done
     echo "" >&2
     echo "Install missing dependencies with:" >&2
-    echo "  sudo apt-get update && sudo apt-get install -y debhelper dpkg-dev pkg-config libfuse3-dev" >&2
+    echo "  sudo apt-get update && sudo apt-get install -y build-essential debhelper dpkg-dev fakeroot" >&2
     exit 1
 fi
 
@@ -117,7 +107,7 @@ if ! echo "$pkg_info" | grep -q "^ Package: installctl"; then
     exit 1
 fi
 
-for dep in libfuse3-3 uidmap sudo; do
+for dep in uidmap sudo; do
     if ! echo "$pkg_info" | grep "^ Depends:" | grep -q "$dep"; then
         echo "Error: Generated package is missing required dependency in Depends: $dep" >&2
         exit 1

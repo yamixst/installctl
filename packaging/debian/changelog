@@ -1,3 +1,10 @@
+installctl (0.1.0-2) noble; urgency=medium
+
+  * Drop the unused libfuse3-3 dependency so the package installs on
+    Ubuntu 26.04 and Kali Rolling (GitHub issue #2).
+
+ -- Mikhail Yatsenko <mikhail.yatsenko@gmail.com>  Wed, 09 Dec 2026 17:37:55 +0000
+
 installctl (0.1.0-1) noble; urgency=medium
 
   * Initial release for Ubuntu 24.04 LTS.
